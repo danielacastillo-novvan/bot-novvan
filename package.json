@@ -1,0 +1,53 @@
+{
+  "name": "soporte-ti-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asistente de soporte TI para grupos de WhatsApp (whatsapp-web.js + OpenAI + Google Drive)",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "grupos": "tsx src/scripts/grupos.ts",
+    "ia:probar": "tsx src/scripts/probar-ia.ts",
+    "drive:conectar": "tsx src/scripts/drive-conectar.ts",
+    "drive:sincronizar": "tsx src/scripts/drive-sincronizar.ts",
+    "drive:buscar": "tsx src/scripts/drive-buscar.ts",
+    "tecnicos": "tsx src/scripts/tecnicos.ts",
+    "usuarios": "tsx src/scripts/usuarios.ts",
+    "reporte": "tsx src/scripts/reporte.ts",
+    "oracle": "tsx src/scripts/oracle.ts",
+    "empaquetar": "node scripts/empaquetar.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@googleapis/drive": "^27.1.0",
+    "better-sqlite3": "^12.4.1",
+    "dotenv": "^16.4.7",
+    "google-auth-library": "^11.3.4",
+    "mammoth": "^1.13.0",
+    "nodemailer": "^10.6.2",
+    "openai": "^7.66.0",
+    "oracledb": "^6.10.0",
+    "pdf-parse": "^2.4.5",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.34.8",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "@types/oracledb": "^6.10.4",
+    "@types/qrcode-terminal": "^0.12.2",
+    "jszip": "^3.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

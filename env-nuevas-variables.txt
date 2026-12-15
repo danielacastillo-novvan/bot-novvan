@@ -1,0 +1,23 @@
+# ============================================================
+# Variables NUEVAS para el .env de la PC (pégalas al final del .env si no las tienes)
+# ============================================================
+
+# --- Oracle 11g (si ya pegaste este bloque antes, solo revisa los valores) ---
+# false = el bot funciona como siempre (fichas de Drive), sin consultar Oracle
+ORACLE_ENABLED=false
+ORACLE_USER=
+ORACLE_PASSWORD=
+# host:puerto/servicio (ej. 10.10.1.20:1521/RECAUDO)
+ORACLE_CONNECT=
+# Carpeta del Instant Client 19 en tu PC
+ORACLE_CLIENT_DIR=C:\oracle\instantclient_19_33
+ORACLE_POOL_MAX=2
+ORACLE_TIMEOUT_SEC=20
+ACCIONES_MODO=simulacion
+ACCIONES_APROBACION=true
+ACCIONES_MAX_DIA_POR_PERSONA=5
+
+# --- NUEVA: pruebas ---
+# true = el bot también te responde a ti (admin/técnico) sin usar !soporte.
+# Para pruebas: true. En producción con el personal real: false.
+STAFF_COMO_PERSONAL=true

@@ -1,0 +1,5 @@
+Coloca aquí el Oracle Instant Client 19 "Basic Light" para Linux x64 (para el servidor Docker):
+  instantclient-basiclite-linux.x64-19.xx.0.0.0dbru.zip
+Descarga: https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
+(sección "Version 19.x"). No uses la 21 ni la 23: no conectan a Oracle 11g.
+El .zip no se sube a git (.gitignore). Ver ORACLE.md.

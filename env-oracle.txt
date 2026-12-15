@@ -1,0 +1,16 @@
+# ===== Oracle 11g (acciones sobre la base de datos) =====
+# Pega este bloque al final de tu .env (ver ORACLE.md)
+ORACLE_ENABLED=false
+ORACLE_USER=
+ORACLE_PASSWORD=
+# host:puerto/servicio (ej. 10.10.1.20:1521/RECAUDO)
+ORACLE_CONNECT=
+# Solo en Windows: carpeta del Instant Client 19 (ej. C:\oracle\instantclient_19_28). En Docker se deja vacío.
+ORACLE_CLIENT_DIR=
+ORACLE_POOL_MAX=2
+ORACLE_TIMEOUT_SEC=20
+# simulacion = prueba todo y deshace (no guarda) · real = guarda en Oracle
+ACCIONES_MODO=simulacion
+# true = TI aprueba cada cambio antes de aplicarlo
+ACCIONES_APROBACION=true
+ACCIONES_MAX_DIA_POR_PERSONA=5

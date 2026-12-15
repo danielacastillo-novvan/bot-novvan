@@ -1,0 +1,22 @@
+# Bot de soporte TI (WhatsApp). Corre aparte de n8n: no abre puertos ni toca sus contenedores.
+services:
+  bot:
+    build: .
+    image: soporte-ti-bot:latest
+    container_name: soporte-ti-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /app/data
+      WA_HEADLESS: "true"
+      CHROMIUM_PATH: /usr/bin/chromium
+    volumes:
+      - ./data:/app/data          # base de datos, sesión de WhatsApp y credenciales de Google
+    shm_size: "1gb"               # Chromium necesita memoria compartida
+    mem_limit: 1536m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

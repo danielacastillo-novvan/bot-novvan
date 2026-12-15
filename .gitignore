@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+data/
+*.db
+credentials*.json
+token*.json
+oracle/*.zip
+.wwebjs_auth/
+.wwebjs_cache/

@@ -1,0 +1,15 @@
+SET LINESIZE 200 PAGESIZE 100 FEEDBACK ON
+COLUMN owner FORMAT A20
+COLUMN table_name FORMAT A20
+COLUMN grantee FORMAT A15
+COLUMN privilege FORMAT A10
+COLUMN column_name FORMAT A20
+PROMPT ===== USUARIOS =====
+SELECT username, account_status FROM dba_users WHERE username IN ('RECAUDO_PRUEBA','BOT_SOPORTE');
+PROMPT ===== TABLA =====
+SELECT owner, table_name FROM dba_tables WHERE table_name = 'TARJETAS';
+PROMPT ===== PERMISOS DE TABLA =====
+SELECT grantee, owner, table_name, privilege FROM dba_tab_privs WHERE grantee = 'BOT_SOPORTE';
+PROMPT ===== PERMISOS DE COLUMNA =====
+SELECT grantee, table_name, column_name, privilege FROM dba_col_privs WHERE grantee = 'BOT_SOPORTE';
+EXIT

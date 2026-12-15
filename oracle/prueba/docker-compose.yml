@@ -1,0 +1,18 @@
+# Oracle 11g XE (11.2.0.2) de PRUEBA para el bot. Misma versión que producción.
+# Levantar: levantar-oracle.bat   ·   Detener: detener-oracle.bat   ·   Borrar todo: borrar-oracle.bat
+services:
+  oracle11:
+    image: gvenzl/oracle-xe:11
+    container_name: oracle11-prueba
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: Prueba123          # contraseña de SYS y SYSTEM (solo pruebas)
+      TZ: America/Lima                    # SYSDATE en hora de Lima
+    volumes:
+      - oracle11-datos:/u01/app/oracle/oradata
+      - ./init:/container-entrypoint-initdb.d   # se ejecuta solo la primera vez
+    shm_size: 1g
+    restart: unless-stopped
+volumes:
+  oracle11-datos:
